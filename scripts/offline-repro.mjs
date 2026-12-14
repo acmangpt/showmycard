@@ -1,0 +1,21 @@
+import { chromium } from "playwright";
+
+const browser = await chromium.launch({ headless: true });
+const context = await browser.newContext();
+const page = await context.newPage();
+const email = `re${Date.now()}@example.com`;
+await page.goto("http://127.0.0.1:8080/login?mode=up", { waitUntil: "networkidle" });
+await page.getByLabel("Name").fill("Re Seller");
+await page.getByLabel("Email").fill(email);
+await page.getByLabel("Password").fill("password1");
+await page.getByRole("button", { name: "Create account" }).click();
+await page.waitForURL((url) => url.pathname === "/", { timeout: 15000 });
+await page.getByRole("button", { name: /More/ }).click();
+await page.getByRole("button", { name: "Sign out" }).click();
+await page.waitForFunction(() => location.pathname === "/login" && document.body.innerText.includes("Sign in with email"), null, { timeout: 10000 });
+await page.getByLabel("Email").fill(email);
+await page.getByLabel("Password").fill("password1");
+await page.getByRole("button", { name: "Sign in with email" }).click();
+await page.waitForURL((url) => url.pathname === "/", { timeout: 15000 });
+console.log("signed in", (await page.locator("body").innerText()).includes("Cards"));
+await browser.close();

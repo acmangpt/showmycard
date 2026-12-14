@@ -1,0 +1,1 @@
+import{l as e}from"./preload-helper-DTV3dNO2.js";import{t}from"./booth-screen-CO0rlHUF.js";import{r as n}from"./index-ClXNHE9G.js";var r=e();function i(){let{start:e}=n.useSearch();return(0,r.jsx)(t,{start:e===`bundle`||e===`trade`?e:null})}export{i as component};

@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plex-mono-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/plex-mono-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --color-bg: #090c0b;
+  --color-surface: #121716;
+  --color-elevated: #1c2422;
+  --color-fg: #f4f7f6;
+  --color-muted: #a3b0ab;
+  --color-subtle: #7d8c86;
+  --color-primary: #2dd4bf;
+  --color-primary-fg: #042421;
+  --color-border: #2a3532;
+  --color-danger: #f07167;
+  --color-danger-fg: #2a100e;
+  --color-warn: #f5b942;
+  --color-warn-fg: #2a1d08;
+  --color-print-paper: #ffffff;
+  --color-print-ink: #141918;
+  --color-print-muted: #3d4a46;
+  --color-print-ask: #0f766e;
+  --color-print-line: #cfd6d3;
+  --color-print-flag: #9a3412;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overscroll-behavior-y: none;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  }
+
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-fg);
+    caret-color: var(--color-fg);
+    transition: background-color 9999s ease-out;
+  }
+}
+
+@layer utilities {
+  .pt-header {
+    padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  }
+
+  .pb-bar {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pb-tab {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aspect-card {
+    aspect-ratio: 5 / 7;
+    width: min(100%, 16rem);
+  }
+
+  .dialog-panel {
+    width: min(100% - 2rem, 24rem);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.overlay-fade {
+  animation: fade-in 200ms ease-out;
+}
+
+.dialog-pop {
+  transform: translate(-50%, -50%);
+  animation: dialog-in 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-panel {
+  width: min(100%, 48rem);
+  max-height: 92dvh;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sheet-pop {
+  animation: sheet-in 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.price-figure {
+  container-type: inline-size;
+}
+
+.price-ask {
+  font-size: 1.5rem;
+  font-size: clamp(0.75rem, calc(100cqi / (var(--chars, 6) * 0.64)), 2.75rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.price-display .price-ask {
+  font-size: 2rem;
+  font-size: clamp(1rem, calc(100cqi / (var(--chars, 6) * 0.64)), 4.5rem);
+}
+
+.price-print-head {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  body.printing-sheet {
+    background: var(--color-print-paper) !important;
+    color: var(--color-print-ink) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-sheet .shell,
+  body.printing-sheet .shell-frame,
+  body.printing-sheet .shell-scroll,
+  body.printing-sheet .price-display,
+  body.printing-sheet .price-display-scroll {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    max-width: none !important;
+    background: transparent !important;
+    color: var(--color-print-ink) !important;
+    position: static !important;
+    inset: auto !important;
+  }
+
+  body.printing-sheet .shell-nav,
+  body.printing-sheet .no-print,
+  body.printing-sheet .shell > .shell-frame > header,
+  body.printing-sheet [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  body.printing-sheet .price-print-head {
+    display: flex !important;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8mm;
+    margin: 0 0 6mm;
+    padding-bottom: 3mm;
+    border-bottom: 0.4mm solid var(--color-print-ink);
+    color: var(--color-print-ink);
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  body.printing-sheet .price-print-kicker {
+    margin: 0;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-print-ask);
+  }
+
+  body.printing-sheet .price-print-title {
+    margin: 0;
+    font-size: 18pt;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  body.printing-sheet .price-print-sub,
+  body.printing-sheet .price-print-meta {
+    margin: 1mm 0 0;
+    font-size: 9pt;
+    line-height: 1.35;
+    color: var(--color-print-muted);
+  }
+
+  body.printing-sheet .price-print-meta {
+    text-align: right;
+  }
+
+  body.printing-sheet .price-grid {
+    display: grid !important;
+    gap: 4mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.printing-sheet .price-grid[data-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  body.printing-sheet .price-grid[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  body.printing-sheet .price-grid[data-cols="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  body.printing-sheet .price-tile {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: var(--color-print-paper) !important;
+    color: var(--color-print-ink) !important;
+    border: 0.3mm solid var(--color-print-line) !important;
+    border-radius: 2mm !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.printing-sheet .price-photo {
+    aspect-ratio: auto !important;
+    height: 58mm !important;
+    background: var(--color-print-paper) !important;
+  }
+
+  body.printing-sheet .price-grid[data-cols="3"] .price-photo {
+    height: 42mm !important;
+  }
+
+  body.printing-sheet .price-grid[data-cols="4"] .price-photo {
+    height: 32mm !important;
+  }
+
+  body.printing-sheet .price-photo img {
+    object-fit: contain !important;
+  }
+
+  body.printing-sheet .price-name {
+    color: var(--color-print-ink) !important;
+  }
+
+  body.printing-sheet .price-grade {
+    color: var(--color-print-muted) !important;
+  }
+
+  body.printing-sheet .price-code,
+  body.printing-sheet .price-ask {
+    color: var(--color-print-ask) !important;
+  }
+
+  body.printing-sheet .price-ask {
+    font-size: 18pt !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+
+  body.printing-sheet .price-grid[data-cols="3"] .price-ask {
+    font-size: 14pt !important;
+  }
+
+  body.printing-sheet .price-grid[data-cols="4"] .price-ask {
+    font-size: 11pt !important;
+  }
+
+  body.printing-sheet .price-ask.line-through {
+    color: var(--color-print-muted) !important;
+  }
+
+  body.printing-sheet .price-flag {
+    background: var(--color-print-paper) !important;
+    color: var(--color-print-flag) !important;
+    border: 0.3mm solid var(--color-print-flag);
+  }
+}
